@@ -35,6 +35,7 @@ import android.graphics.Point;
 import android.graphics.PointF;
 import android.graphics.Rect;
 import android.util.DisplayMetrics;
+import android.view.Display;
 import android.view.Surface;
 
 import androidx.annotation.NonNull;
@@ -1777,7 +1778,10 @@ public class DeviceProfile {
                                     mIsGestureMode,
                                     mIsWorkspaceItemsLabelHidden
                             ),
-                            mWMProxy.isTaskbarDrawnInProcess()
+                            mWMProxy.isTaskbarDrawnInProcess(),
+                            // External displays keep the upstream behaviour.
+                            mIsExternalDisplay
+                                    || mWMProxy.hasNavigationBar(Display.DEFAULT_DISPLAY)
                     ),
                     mViewScaleProvider,
                     mOverrideProvider,

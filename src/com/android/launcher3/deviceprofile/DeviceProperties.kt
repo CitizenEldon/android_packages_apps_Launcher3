@@ -31,7 +31,17 @@ data class DeviceConfiguration(
     val isWorkspaceItemsLabelHidden: Boolean,
 )
 
-data class TaskbarConfiguration(val isTaskbarPresent: Boolean)
+data class TaskbarConfiguration
+@JvmOverloads
+constructor(
+    val isTaskbarPresent: Boolean,
+    /**
+     * Whether the display has a navigation bar. Devices with hardware navigation keys have none,
+     * so System UI shows no taskbar navigation buttons and the hotseat must not reserve space for
+     * them.
+     */
+    val hasNavigationBar: Boolean = true,
+)
 
 data class DeviceProperties(
     val windowX: Int,
@@ -71,6 +81,7 @@ data class DeviceProperties(
             windowBounds: WindowBounds,
             deviceConfiguration: DeviceConfiguration,
             isTaskbarDrawnInProcess: Boolean,
+            hasNavigationBar: Boolean = true,
         ): DeviceProperties {
             val isLargeScreen = info.isLargeScreen(windowBounds)
             val windowX = windowBounds.bounds.left
@@ -103,7 +114,8 @@ data class DeviceProperties(
                         isTaskbarPresent =
                             (isLargeScreen ||
                                 (taskbarOrBubbleBarOnPhones &&
-                                    deviceConfiguration.isGestureMode)) && isTaskbarDrawnInProcess
+                                    deviceConfiguration.isGestureMode)) && isTaskbarDrawnInProcess,
+                        hasNavigationBar = hasNavigationBar,
                     ),
                 densityDpi = windowBounds.densityDpi,
                 isDefaultLandscape = info.isDefaultLandscape,

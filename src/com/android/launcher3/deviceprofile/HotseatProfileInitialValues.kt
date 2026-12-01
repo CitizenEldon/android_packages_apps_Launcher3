@@ -148,6 +148,7 @@ data class HotseatProfileInitialValues(
 
             val areNavButtonsInline =
                 deviceProperties.taskbarConfiguration.isTaskbarPresent &&
+                    deviceProperties.taskbarConfiguration.hasNavigationBar &&
                     !deviceProperties.deviceConfiguration.isGestureMode
             var inlineNavButtonsEndSpacingPx = 0
             var navButtonsLayoutWidthPx = 0
@@ -263,6 +264,7 @@ data class HotseatProfileInitialValues(
 
             val areNavButtonsInline =
                 deviceProperties.taskbarConfiguration.isTaskbarPresent &&
+                    deviceProperties.taskbarConfiguration.hasNavigationBar &&
                     !deviceProperties.deviceConfiguration.isGestureMode
             var inlineNavButtonsEndSpacingPx = 0
             var navButtonsLayoutWidthPx = 0

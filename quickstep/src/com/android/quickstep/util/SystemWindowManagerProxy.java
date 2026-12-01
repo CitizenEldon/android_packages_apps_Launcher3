@@ -20,11 +20,13 @@ import static android.view.Display.DEFAULT_DISPLAY;
 
 import android.content.Context;
 import android.graphics.Rect;
+import android.os.RemoteException;
 import android.util.ArrayMap;
 import android.view.Display;
 import android.view.DisplayCutout;
 import android.view.Surface;
 import android.view.WindowManager;
+import android.view.WindowManagerGlobal;
 import android.view.WindowMetrics;
 
 import com.android.internal.policy.SystemBarUtils;
@@ -58,6 +60,15 @@ public class SystemWindowManagerProxy extends WindowManagerProxy {
     public Rect getCurrentBounds(Context displayInfoContext) {
         return displayInfoContext.getResources().getConfiguration().windowConfiguration
                 .getMaxBounds();
+    }
+
+    @Override
+    public boolean hasNavigationBar(int displayId) {
+        try {
+            return WindowManagerGlobal.getWindowManagerService().hasNavigationBar(displayId);
+        } catch (RemoteException e) {
+            return true;
+        }
     }
 
     @Override

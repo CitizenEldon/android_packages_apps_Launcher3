@@ -111,6 +111,13 @@ public class WindowManagerProxy {
     }
 
     /**
+     * Returns whether the given display has a navigation bar, as reported by the window manager.
+     */
+    public boolean hasNavigationBar(int displayId) {
+        return true;
+    }
+
+    /**
      * Returns if the display is in desktop-first mode.
      */
     public boolean isDisplayDesktopFirst(Context displayInfoContext) {
