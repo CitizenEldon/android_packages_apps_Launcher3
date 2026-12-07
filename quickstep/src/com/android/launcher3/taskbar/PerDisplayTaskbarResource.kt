@@ -38,6 +38,7 @@ import com.android.launcher3.util.Preconditions
 import com.android.launcher3.util.SafeCloseable
 import com.android.launcher3.util.SimpleBroadcastReceiver
 import com.android.launcher3.util.SimpleBroadcastReceiver.Companion.actionsFilter
+import com.android.launcher3.util.window.WindowManagerProxy
 import com.android.quickstep.DisplayModel
 import com.android.quickstep.util.SystemActionConstants
 import com.android.systemui.shared.system.QuickStepContract.SYSUI_STATE_NAVIGATION_BAR_DISABLED
@@ -103,6 +104,9 @@ class PerDisplayTaskbarResource(
 
     val sharedState =
         TaskbarSharedState().apply {
+            if (!isExternalDisplay && !WindowManagerProxy.INSTANCE[windowContext].hasNavigationBar(displayId)) {
+                sysuiStateFlags = SYSUI_STATE_NAVIGATION_BAR_DISABLED
+            }
             taskbarSystemActionPendingIntent =
                 PendingIntent.getBroadcast(
                     windowContext,
